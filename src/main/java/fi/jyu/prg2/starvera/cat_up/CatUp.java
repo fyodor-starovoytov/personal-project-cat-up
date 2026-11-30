@@ -1,6 +1,7 @@
 package fi.jyu.prg2.starvera.cat_up;
 
 import fi.jyu.prg2.starvera.cat_up.controller.PopupController;
+import fi.jyu.prg2.starvera.cat_up.listener.DownloadFolderListener;
 import fi.jyu.prg2.starvera.cat_up.listener.RunningAppListener;
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferencesStore;
 import javafx.application.Application;
@@ -11,7 +12,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class CatUp extends Application {
-    RunningAppListener listener = new RunningAppListener();
+    RunningAppListener runningAppListener = new RunningAppListener();
+    DownloadFolderListener downloadFolderListener = new DownloadFolderListener();
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -26,6 +28,9 @@ public class CatUp extends Application {
         catPopup.setAppearance(CatPreferencesStore.load());
         stage.getProperties().put(PopupController.class, catPopup);
         stage.setOnCloseRequest(event -> catPopup.hide());
-        listener.startReadingNewProcesses(catPopup::showMessage);
+
+        runningAppListener.startReadingNewProcesses(catPopup::showMessage);
+        downloadFolderListener.startReadingDownloads(catPopup::showMessage);
+
     }
 }
