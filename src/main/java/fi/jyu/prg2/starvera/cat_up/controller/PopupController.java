@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
@@ -36,6 +37,8 @@ public class PopupController {
 
     private Stage popup;
     private boolean exiting;
+    private String activeColour = "brown";
+    private Font defaultSpeechFont;
     public static PopupController create(Stage owner) throws IOException {
         FXMLLoader loader = new FXMLLoader(resource("cat_pop_up.fxml"));
         Scene scene = new Scene(
@@ -54,19 +57,26 @@ public class PopupController {
     }
     @FXML
     private void initialize() {
+        defaultSpeechFont = speechBubble.getFont();
         speechTimer.setOnFinished(event -> speechBubble.setVisible(false));
-        entranceTimer.setOnFinished(event -> playGif("play phase.gif"));
+        entranceTimer.setOnFinished(event -> playCatAnimation("play", "play phase.gif"));
         exitTimer.setOnFinished(event -> popup.hide());
     }
 
     public void showMessage(String message) {
+        showMessage(message, "brown", defaultSpeechFont);
+    }
+
+    public void showMessage(String message, String colour, Font font) {
         if (exiting) {
             return;
         }
 
+        activeColour = colour;
+        speechBubble.setFont(font);
         speechBubble.setText(message);
         speechBubble.setVisible(true);
-        playGif("coming to screen phase.gif");
+        playCatAnimation("entrance", "coming to screen phase.gif");
 
         Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
         popup.setX(bounds.getMaxX() - WIDTH - MARGIN);
@@ -86,8 +96,15 @@ public class PopupController {
         speechTimer.stop();
         entranceTimer.stop();
         speechBubble.setVisible(false);
-        playGif("end phase.gif");
+        playCatAnimation("exit", "end phase.gif");
         exitTimer.playFromStart();
+    }
+
+    private void playCatAnimation(String phase, String brownFilename) {
+        String filename = "brown".equals(activeColour)
+                ? brownFilename
+                : "kitten-" + activeColour + "-" + phase + ".gif";
+        playGif(filename);
     }
 
     private void playGif(String filename) {
