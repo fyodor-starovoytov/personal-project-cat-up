@@ -9,7 +9,7 @@ import javafx.scene.Parent;
 
 import java.io.IOException;
 
-public class AppMenuController {
+public class MainMenuController {
 
     @FXML
     private void onCustomizeButtonClick(ActionEvent event) throws IOException {

@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 
 import java.io.IOException;
 
-public class CatUpController {
+public class AppChooseController {
 
     @FXML
     protected void onReturnButtonClick(ActionEvent event) throws IOException {
