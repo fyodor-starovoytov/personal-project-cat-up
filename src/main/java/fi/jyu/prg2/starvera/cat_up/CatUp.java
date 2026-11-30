@@ -21,9 +21,10 @@ public class CatUp extends Application {
         stage.setScene(scene);
         stage.show();
 
-        PopupController catPopup = PopupController.create(stage);
+        PopupController catPopup = PopupController.create();
         catPopup.setAppearance(CatPreferencesStore.load());
         stage.getProperties().put(PopupController.class, catPopup);
+        stage.setOnCloseRequest(event -> catPopup.hide());
         listener.startReadingNewProcesses(catPopup::showMessage);
     }
 }

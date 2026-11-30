@@ -40,14 +40,14 @@ public class PopupController {
     private boolean exiting;
     private String activeColour = "brown";
     private CatPreferences appearance = CatPreferences.DEFAULT;
-    public static PopupController create(Stage owner) throws IOException {
+    public static PopupController create() throws IOException {
         FXMLLoader loader = new FXMLLoader(resource("cat_pop_up.fxml"));
         Scene scene = new Scene(
                 loader.load(), WIDTH, HEIGHT, Color.TRANSPARENT);
         PopupController controller = loader.getController();
 
         Stage stage = new Stage(StageStyle.TRANSPARENT);
-        stage.initOwner(owner);
+        // An independent window can show while the main window is minimized.
         stage.setAlwaysOnTop(true);
         stage.setResizable(false);
         stage.setScene(scene);
@@ -61,6 +61,10 @@ public class PopupController {
         speechTimer.setOnFinished(event -> speechBubble.setVisible(false));
         entranceTimer.setOnFinished(event -> playCatAnimation("play", "play phase.gif"));
         exitTimer.setOnFinished(event -> popup.hide());
+    }
+
+    public void hide() {
+        popup.hide();
     }
 
     public void setAppearance(CatPreferences preferences) {
