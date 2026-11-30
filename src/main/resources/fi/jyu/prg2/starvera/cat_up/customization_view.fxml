@@ -28,7 +28,7 @@
                       toggleGroup="$catColourGroup" userData="white" />
 
          <Label layoutX="5.0" layoutY="115.0" text="Cat speaks:" />
-         <RadioButton layoutX="5.0" layoutY="143.0" selected="true" text="Font 1">
+         <RadioButton layoutX="5.0" layoutY="143.0" selected="true" text="Font 1" userData="Luminari">
             <toggleGroup>
                <ToggleGroup fx:id="speechFontGroup" />
             </toggleGroup>
@@ -36,12 +36,12 @@
                <Font name="Luminari" size="13.0" />
             </font>
          </RadioButton>
-         <RadioButton layoutX="5.0" layoutY="166.0" text="Font 2" toggleGroup="$speechFontGroup">
+         <RadioButton layoutX="5.0" layoutY="166.0" text="Font 2" userData="Marker Felt Thin" toggleGroup="$speechFontGroup">
             <font>
                <Font name="Marker Felt Thin" size="13.0" />
             </font>
          </RadioButton>
-         <RadioButton layoutX="5.0" layoutY="188.0" text="Font 3" toggleGroup="$speechFontGroup">
+         <RadioButton layoutX="5.0" layoutY="188.0" text="Font 3" userData="Annai MN Regular" toggleGroup="$speechFontGroup">
             <font>
                <Font name="Annai MN Regular" size="13.0" />
             </font>
@@ -54,7 +54,7 @@
                   </font>
                </Label>
              <Button minWidth="0.0" mnemonicParsing="false" onAction="#onReturnButtonClick" prefHeight="26.0" style="-fx-background-color: #74A5FF;" text="Home" />
-               <Button minWidth="49.0" onAction="#onPreviewCatClick" prefHeight="26.0" prefWidth="180.0" style="-fx-background-color: #C30495;" text="Preview Cat" />
+               <Button minWidth="49.0" onAction="#onPreviewCatClick" prefHeight="26.0" prefWidth="180.0" style="-fx-background-color: #C30495;" text="Save &amp; Preview" />
            </buttons>
          </ButtonBar>
       </children>

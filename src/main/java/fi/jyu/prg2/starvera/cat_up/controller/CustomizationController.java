@@ -1,12 +1,15 @@
 package fi.jyu.prg2.starvera.cat_up.controller;
 
+import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
+import fi.jyu.prg2.starvera.cat_up.model.CatPreferencesStore;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.RadioButton;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
 import javafx.stage.Stage;
 
@@ -20,20 +23,45 @@ public class CustomizationController {
     private ToggleGroup speechFontGroup;
 
     @FXML
-    private void onPreviewCatClick(ActionEvent event) throws IOException {
+    private void initialize() throws IOException {
+        CatPreferences saved = CatPreferencesStore.load();
+        selectSavedChoice(catColourGroup, saved.getColour());
+        selectSavedChoice(speechFontGroup, saved.getFontName());
+    }
+
+    private void selectSavedChoice(ToggleGroup group, String savedValue) {
+        for (Toggle choice : group.getToggles()) {
+            if (savedValue.equals(choice.getUserData())) {
+                group.selectToggle(choice);
+                return;
+            }
+        }
+    }
+
+    @FXML
+    private void onPreviewCatClick(ActionEvent event) {
         Stage owner = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         PopupController catPopup = (PopupController)
                 owner.getProperties().get(PopupController.class);
 
-        if (catPopup == null) {
-            catPopup = PopupController.create(owner);
-            owner.getProperties().put(PopupController.class, catPopup);
+        String colour = (String) catColourGroup.getSelectedToggle().getUserData();
+        String fontName = (String) speechFontGroup.getSelectedToggle().getUserData();
+        CatPreferences preferences = new CatPreferences(colour, fontName);
+
+        try {
+            CatPreferencesStore.save(preferences);
+        } catch (IOException e) {
+            Alert error = new Alert(Alert.AlertType.ERROR);
+            error.initOwner(owner);
+            error.setHeaderText("Could not save cat preferences");
+            error.setContentText(e.getMessage());
+            error.showAndWait();
+            return;
         }
 
-        RadioButton selectedFont = (RadioButton) speechFontGroup.getSelectedToggle();
-        String colour = (String) catColourGroup.getSelectedToggle().getUserData();
-        catPopup.showMessage("Notes just opened!", colour, selectedFont.getFont());
+        catPopup.setAppearance(preferences);
+        catPopup.showMessage("Notes just opened!");
     }
 
     @FXML

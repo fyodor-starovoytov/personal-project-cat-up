@@ -1,5 +1,7 @@
 package fi.jyu.prg2.starvera.cat_up;
 
+import fi.jyu.prg2.starvera.cat_up.controller.PopupController;
+import fi.jyu.prg2.starvera.cat_up.model.CatPreferencesStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -19,6 +21,9 @@ public class CatUp extends Application {
         stage.setScene(scene);
         stage.show();
 
-        listener.startReadingNewProcesses();
+        PopupController catPopup = PopupController.create(stage);
+        catPopup.setAppearance(CatPreferencesStore.load());
+        stage.getProperties().put(PopupController.class, catPopup);
+        listener.startReadingNewProcesses(catPopup::showMessage);
     }
 }

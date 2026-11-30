@@ -5,7 +5,7 @@ import javafx.application.Platform;
 import oshi.SystemInfo;
 import oshi.software.os.OSProcess;
 
-import java.io.IOException;
+import java.util.function.Consumer;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -33,7 +33,7 @@ public class RunningAppListener {
     /**
      * Locates new processes based on their PID and Name, comparing them to already existing ones in local {@link #previousPIDs} and {@link #previousProcessNames}
      * */
-    public void startReadingNewProcesses() {
+    public void startReadingNewProcesses(Consumer<String> showNotification) {
         /**
          * Prevents already running processes jump as notifications
          * */
@@ -74,15 +74,13 @@ public class RunningAppListener {
 
                     String displayName = name.substring(0, 1).toUpperCase() + name.substring(1);
                     Platform.runLater(() -> {
-                        try {
-                            new Notification(
-                                    displayName + " has been launched",
-                                    "Program '" + name + "' has been just launched!\n" + processPath,
-                                    lowerName
-                            );
-                        } catch (IOException e) {
-                            throw new RuntimeException(e);
-                        }
+                        String message = displayName + " has been launched";
+                        new Notification(
+                                message,
+                                "Program '" + name + "' has been just launched!\n" + processPath,
+                                lowerName
+                        );
+                        showNotification.accept(message);
                     });
 
                     previousProcessNames.add(lowerName);

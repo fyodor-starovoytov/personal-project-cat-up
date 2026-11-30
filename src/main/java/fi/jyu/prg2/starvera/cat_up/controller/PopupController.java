@@ -1,5 +1,6 @@
 package fi.jyu.prg2.starvera.cat_up.controller;
 
+import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -38,7 +39,7 @@ public class PopupController {
     private Stage popup;
     private boolean exiting;
     private String activeColour = "brown";
-    private Font defaultSpeechFont;
+    private CatPreferences appearance = CatPreferences.DEFAULT;
     public static PopupController create(Stage owner) throws IOException {
         FXMLLoader loader = new FXMLLoader(resource("cat_pop_up.fxml"));
         Scene scene = new Scene(
@@ -57,23 +58,23 @@ public class PopupController {
     }
     @FXML
     private void initialize() {
-        defaultSpeechFont = speechBubble.getFont();
         speechTimer.setOnFinished(event -> speechBubble.setVisible(false));
         entranceTimer.setOnFinished(event -> playCatAnimation("play", "play phase.gif"));
         exitTimer.setOnFinished(event -> popup.hide());
     }
 
-    public void showMessage(String message) {
-        showMessage(message, "brown", defaultSpeechFont);
+    public void setAppearance(CatPreferences preferences) {
+        appearance = preferences;
     }
 
-    public void showMessage(String message, String colour, Font font) {
+    public void showMessage(String message) {
         if (exiting) {
             return;
         }
 
-        activeColour = colour;
-        speechBubble.setFont(font);
+        // Keep the same colour through the entrance, play and exit animations.
+        activeColour = appearance.getColour();
+        speechBubble.setFont(new Font(appearance.getFontName(), 13));
         speechBubble.setText(message);
         speechBubble.setVisible(true);
         playCatAnimation("entrance", "coming to screen phase.gif");
