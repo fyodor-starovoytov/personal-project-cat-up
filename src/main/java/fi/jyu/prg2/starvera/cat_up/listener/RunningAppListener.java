@@ -68,7 +68,7 @@ public class RunningAppListener {
 
                     String displayName = name.substring(0, 1).toUpperCase() + name.substring(1);
                     Platform.runLater(() -> {
-                        String message = "New program launched:" + displayName;
+                        String message = "Launched:" + displayName;
                         new Notification(
                                 message,
                                 "Program '" + name + "' has been just launched!\n" + processPath,

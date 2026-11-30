@@ -24,6 +24,9 @@ public class DownloadFolderListener {
     private Set<Path> previousDownloads;
     private Set<Path> downloads;
 
+    /**
+     * Reads all already installed files to avoid notifications on those.
+     * */
     public void readDownloads() {
         try (Stream<Path> stream = Files.list(PATH_DOWNLOADS)) {
             previousDownloads = stream.collect(Collectors.toSet());
@@ -45,7 +48,7 @@ public class DownloadFolderListener {
                     if (!previousDownloads.contains(download)){
                         String name = download.getFileName().toString();
 
-                        String message = "New file in Downloads" + name;
+                        String message = "Downloads: " + name;
                         new Notification(message,
                                 "File '" + name +"' had appeared in downloads",
                                 "file_appeared");
