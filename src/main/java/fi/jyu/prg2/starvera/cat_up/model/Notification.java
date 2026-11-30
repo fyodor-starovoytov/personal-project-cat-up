@@ -25,36 +25,8 @@ public class Notification {
         notifications.add(this);
     }
 
-    public String getProcessName() {
-        return processName;
-    }
-
     @Override
     public String toString() {
         return notificationName.get() + " (" + notificationTime.get() + ")" + "\n" + notificationDescription.get();
-    }
-
-    public String getNotificationName() {
-        return notificationName.get();
-    }
-
-    public SimpleStringProperty notificationNameProperty() {
-        return notificationName;
-    }
-
-    public String getNotificationDescription() {
-        return notificationDescription.get();
-    }
-
-    public SimpleStringProperty notificationDescriptionProperty() {
-        return notificationDescription;
-    }
-
-    public String getNotificationTime() {
-        return notificationTime.get();
-    }
-
-    public SimpleStringProperty notificationTimeProperty() {
-        return notificationTime;
     }
 }

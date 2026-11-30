@@ -1,4 +1,4 @@
-package fi.jyu.prg2.starvera.cat_up;
+package fi.jyu.prg2.starvera.cat_up.listener;
 
 import fi.jyu.prg2.starvera.cat_up.model.Notification;
 import javafx.application.Platform;
@@ -20,12 +20,6 @@ public class RunningAppListener {
     /**
      * Initializes timer for new process checks
      * */
-    private final ScheduledExecutorService monitor =
-            Executors.newSingleThreadScheduledExecutor(task -> {
-                Thread thread = new Thread(task, "monitor");
-                thread.setDaemon(true);
-                return thread;
-            });
 
     private Set<String> previousProcessNames = new HashSet<>();
     private Set<Integer> previousPIDs = new HashSet<>();
@@ -47,7 +41,7 @@ public class RunningAppListener {
         /**
          * Starts the timer
          * */
-        monitor.scheduleWithFixedDelay(() -> {
+        ScheduledExecutor.get.scheduleWithFixedDelay(() -> {
             List<OSProcess> systemProcesses = systemInfo.getOperatingSystem().getProcesses();
             Set<Integer> currentPIDs = new HashSet<>();
             Set<String> currentProcessNames = new HashSet<>();

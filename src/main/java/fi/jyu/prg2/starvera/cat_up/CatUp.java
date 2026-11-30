@@ -1,6 +1,7 @@
 package fi.jyu.prg2.starvera.cat_up;
 
 import fi.jyu.prg2.starvera.cat_up.controller.PopupController;
+import fi.jyu.prg2.starvera.cat_up.listener.RunningAppListener;
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferencesStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
