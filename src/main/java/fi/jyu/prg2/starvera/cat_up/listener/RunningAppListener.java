@@ -10,24 +10,26 @@ import java.util.function.Consumer;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class RunningAppListener {
 
     private final SystemInfo systemInfo = new SystemInfo();
-    private final PlatformEnum platform = SystemInfo.getCurrentPlatform();
     /**
      * Initializes timer for new process checks
-     * */
-
+     *
+     */
+    private static final Set<String> SYSTEM_PATH_PROCESSES = Set.of(
+            "/sbin/", "/usr/sbin/", "/lib/", "/usr/lib/", "/usr/libexec/",
+            "\\Windows\\", "svchost"
+    );
     private Set<String> previousProcessNames = new HashSet<>();
     private Set<Integer> previousPIDs = new HashSet<>();
 
     /**
      * Locates new processes based on their PID and Name, comparing them to already existing ones in local {@link #previousPIDs} and {@link #previousProcessNames}
-     * */
+     *
+     */
     public void startReadingNewProcesses(Consumer<String> showNotification) {
         /**
          * Prevents already running processes jump as notifications
@@ -47,50 +49,69 @@ public class RunningAppListener {
             Set<Integer> currentPIDs = new HashSet<>();
             Set<String> currentProcessNames = new HashSet<>();
 
-            for (OSProcess process : systemProcesses) {
-                int pid = process.getProcessID();
-                String name = process.getName();
-                if (name == null || name.isEmpty()) continue;
-
-                String lowerName = name.toLowerCase();
-                String processPath = process.getPath();
-
-                currentPIDs.add(pid);
-                currentProcessNames.add(lowerName);
-
-                if (!previousPIDs.contains(pid) && !previousProcessNames.contains(lowerName)) {
-                    boolean readSystemProcesses = false;
-
-                    if (!readSystemProcesses && platform.getName().equalsIgnoreCase("windows")) {
-                        if (processPath.contains("\\Windows\\") || lowerName.equals("svchost")) {
+                    for (OSProcess process : systemProcesses) {
+                        int pid = process.getProcessID();
+                        String name = process.getName();
+                        if (name == null || name.isEmpty()) {
                             continue;
                         }
-                    }
 
+                        String lowerName = name.toLowerCase();
+                        String processPath = process.getPath();
 
-                    if (!readSystemProcesses && platform.getName().equalsIgnoreCase("linux")) {
-                        if (processPath.contains("\\libexec\\") || pid < 8000 || lowerName.contains("kworker")) {
-                            continue;
+                        currentPIDs.add(pid);
+                        currentProcessNames.add(lowerName);
+
+                        if (!previousPIDs.contains(pid) && !previousProcessNames.contains(lowerName)) {
+                            boolean readSystemProcesses = false;
+
+                            if (!readSystemProcesses && isSystemProcess(process, processPath, lowerName)) {
+                                continue;
+                            }
+
+                            String displayName = name.substring(0, 1).toUpperCase() + name.substring(1);
+                            Platform.runLater(() -> {
+                                String message = "Launched: " + displayName;
+                                new Notification(
+                                        message,
+                                        "Program '" + name + "' has been just launched!\n" + processPath,
+                                        lowerName
+                                );
+                                showNotification.accept(message);
+                            });
+                previousProcessNames.add(lowerName);
                         }
                     }
-
-                    String displayName = name.substring(0, 1).toUpperCase() + name.substring(1);
-                    Platform.runLater(() -> {
-                        String message = "Launched: " + displayName;
-                        new Notification(
-                                message,
-                                "Program '" + name + "' has been just launched!\n" + processPath,
-                                lowerName
-                        );
-                        showNotification.accept(message);
-                    });
-
-                    previousProcessNames.add(lowerName);
-                }
-            }
 
             previousPIDs = currentPIDs;
             previousProcessNames = currentProcessNames;
-        }, 5, 5, TimeUnit.SECONDS);
+
+                    }, 5, 5, TimeUnit.SECONDS);
+    }
+
+    /**
+     * Checks whether process can be categorized as a system process
+     * */
+    private boolean isSystemProcess(OSProcess process, String processPath, String lowerName) {
+        if (process.getProcessID() == 2
+                || process.getParentProcessID() == 2
+                || lowerName.startsWith("kworker")) {
+            return true;
+        }
+
+        if (processPath == null || processPath.isEmpty()) {
+            return true;
+        }
+
+        if (SystemInfo.getCurrentPlatform() == PlatformEnum.LINUX) {
+            try {
+                if (Integer.parseInt(process.getUserID()) < 1000) {
+                    return true;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+        }
+
+        return SYSTEM_PATH_PROCESSES.stream().anyMatch(processPath::contains);
     }
 }
