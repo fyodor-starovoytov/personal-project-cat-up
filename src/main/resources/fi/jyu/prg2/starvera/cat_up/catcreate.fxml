@@ -5,7 +5,6 @@
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToolBar?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
@@ -26,10 +25,6 @@
       <RadioButton layoutX="13.0" layoutY="200.0" mnemonicParsing="false" text="no cat" />
       <RadioButton layoutX="13.0" layoutY="225.0" mnemonicParsing="false" text="no cat" />
       <RadioButton layoutX="13.0" layoutY="250.0" mnemonicParsing="false" text="Experiment cat" />
-      <ImageView fitHeight="360.0" fitWidth="372.0" layoutX="201.0" layoutY="47.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../../../../../../../../private/var/folders/1k/9lcsxcws6tb55blbd5ptyzmm0000gn/T/TemporaryItems/com.apple.Photos.NSItemProvider/uuid=18DD695B-D478-4944-9C2B-65AAD5C7D98E&amp;code=001&amp;library=1&amp;type=1&amp;mode=1&amp;loc=true&amp;cap=true&amp;keywords=true&amp;provenance=false.png/IMG_1335.png" />
-         </image>
-      </ImageView>
+      <ImageView fitHeight="312.0" fitWidth="372.0" layoutX="214.0" layoutY="75.0" pickOnBounds="true" preserveRatio="true" />
    </children>
 </AnchorPane>
