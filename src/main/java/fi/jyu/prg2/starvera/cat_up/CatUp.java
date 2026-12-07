@@ -1,5 +1,6 @@
 package fi.jyu.prg2.starvera.cat_up;
 
+import com.sun.jna.platform.unix.Resource;
 import fi.jyu.prg2.starvera.cat_up.controller.PopupController;
 import fi.jyu.prg2.starvera.cat_up.listener.DownloadFolderListener;
 import fi.jyu.prg2.starvera.cat_up.listener.RunningAppListener;
@@ -14,6 +15,7 @@ import java.io.IOException;
 public class CatUp extends Application {
     RunningAppListener runningAppListener = new RunningAppListener();
     DownloadFolderListener downloadFolderListener = new DownloadFolderListener();
+//    ResourcesListener resourcesListener = new ResourcesListener();
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -31,6 +33,7 @@ public class CatUp extends Application {
 
         runningAppListener.startReadingNewProcesses(catPopup::showMessage);
         downloadFolderListener.startReadingDownloads(catPopup::showMessage);
+//        resourcesListener.startReadingCpuUsage(catPopup::showMessage);
 
     }
 }

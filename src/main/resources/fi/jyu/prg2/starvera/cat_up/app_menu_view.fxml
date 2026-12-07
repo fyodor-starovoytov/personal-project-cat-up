@@ -21,11 +21,11 @@
      </columnConstraints>
      <rowConstraints>
        <RowConstraints minHeight="10.0" percentHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         <RowConstraints minHeight="10.0" percentHeight="20.0" prefHeight="140.0" vgrow="SOMETIMES" />
+         <RowConstraints maxHeight="140.0" minHeight="10.0" percentHeight="20.0" prefHeight="140.0" vgrow="SOMETIMES" />
+         <RowConstraints maxHeight="140.0" minHeight="10.0" percentHeight="20.0" prefHeight="140.0" vgrow="SOMETIMES" />
          <RowConstraints minHeight="10.0" percentHeight="20.0" prefHeight="30.0" vgrow="SOMETIMES" />
-         <RowConstraints maxHeight="68.0" minHeight="5.0" percentHeight="20.0" prefHeight="5.0" vgrow="SOMETIMES" />
-         <RowConstraints maxHeight="139.0" minHeight="10.0" percentHeight="20.0" prefHeight="139.0" vgrow="SOMETIMES" />
-         <RowConstraints minHeight="10.0" percentHeight="20.0" prefHeight="30.0" vgrow="SOMETIMES" />
-         <RowConstraints minHeight="10.0" percentHeight="10.0" prefHeight="60.0" vgrow="SOMETIMES" />
+         <RowConstraints maxHeight="140.0" minHeight="10.0" percentHeight="20.0" prefHeight="140.0" vgrow="SOMETIMES" />
      </rowConstraints>
       <children>
          <Button fx:id="activityButton" onAction="#onActivityButtonClick" prefHeight="28.0" prefWidth="165.0" style="-fx-background-color: #04EB36;" text="Activity" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER" GridPane.vgrow="NEVER">
@@ -49,7 +49,7 @@
                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
             </GridPane.margin>
          </Button>
-         <Button alignment="TOP_CENTER" mnemonicParsing="false" prefHeight="20.0" prefWidth="165.0" style="-fx-background-color: #FF5000;" text="Cat Create" GridPane.columnIndex="1" GridPane.rowIndex="5">
+         <Button mnemonicParsing="false" prefHeight="31.0" prefWidth="165.0" style="-fx-background-color: #FF5000;" text="Cat Create" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
             <GridPane.margin>
                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
             </GridPane.margin>

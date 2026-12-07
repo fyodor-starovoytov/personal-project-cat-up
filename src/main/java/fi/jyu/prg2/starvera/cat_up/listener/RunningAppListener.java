@@ -92,7 +92,7 @@ public class RunningAppListener {
     /**
      * Checks whether process can be categorized as a system process
      * */
-    private boolean isSystemProcess(OSProcess process, String processPath, String lowerName) {
+    public static boolean isSystemProcess(OSProcess process, String processPath, String lowerName) {
         if (process.getProcessID() == 2
                 || process.getParentProcessID() == 2
                 || lowerName.startsWith("kworker")) {
