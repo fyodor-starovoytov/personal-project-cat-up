@@ -1,0 +1,48 @@
+package fi.jyu.prg2.starvera.cat_up.persistence;
+import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.*;
+import java.util.Properties;
+
+public class PropertiesPreferencesRepository implements CatRepository{
+    private final Path saveFile;
+
+    public PropertiesPreferencesRepository(Path saveFile) {
+        this.saveFile = saveFile;
+    }
+
+    @Override
+    public CatPreferences load() throws IOException {
+        Properties values = new Properties();
+
+        try (InputStream input = Files.newInputStream(saveFile)) {
+            values.load(input);
+        } catch (NoSuchFileException e) {
+            return CatPreferences.DEFAULT;
+        }
+
+        String colour = values.getProperty("colour", CatPreferences.DEFAULT.getColour());
+        String font = values.getProperty("font", CatPreferences.DEFAULT.getFontName());
+        return new CatPreferences(colour, font);
+    }
+
+    @Override
+    public void save(CatPreferences preferences) throws IOException {
+        Properties values = new Properties();
+        values.setProperty("colour", preferences.getColour());
+        values.setProperty("font", preferences.getFontName());
+
+        Path temporaryFile = Files.createTempFile(saveFile.getParent(), ".cat-up-", ".tmp");
+        try {
+            try (OutputStream output = Files.newOutputStream(temporaryFile)) {
+                values.store(output, "Cat Up preferences");
+            }
+            Files.move(temporaryFile, saveFile, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(temporaryFile);
+        }
+    }
+}

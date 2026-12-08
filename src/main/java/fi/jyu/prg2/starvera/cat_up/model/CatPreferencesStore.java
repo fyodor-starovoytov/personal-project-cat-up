@@ -1,5 +1,8 @@
 package fi.jyu.prg2.starvera.cat_up.model;
 
+import fi.jyu.prg2.starvera.cat_up.persistence.CatRepository;
+import fi.jyu.prg2.starvera.cat_up.persistence.RepositoryException;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -12,41 +15,26 @@ import java.util.Properties;
 
 /** Reads and writes the one settings file in the user's home directory. */
 public final class CatPreferencesStore {
-    private static final Path FILE =
-            Paths.get(System.getProperty("user.home"), ".cat-up.properties");
+    private final CatRepository catRepository;
 
-    private CatPreferencesStore() {
+    public CatPreferencesStore(CatRepository catRepository) {
+        this.catRepository = catRepository;
     }
 
-    public static CatPreferences load() throws IOException {
-        Properties values = new Properties();
-
-        try (InputStream input = Files.newInputStream(FILE)) {
-            values.load(input);
-        } catch (NoSuchFileException e) {
-            return CatPreferences.DEFAULT;
-        }
-
-        return new CatPreferences(
-                values.getProperty("colour", CatPreferences.DEFAULT.getColour()),
-                values.getProperty("font", CatPreferences.DEFAULT.getFontName())
-        );
-    }
-
-    public static void save(CatPreferences preferences) throws IOException {
-        Properties values = new Properties();
-        values.setProperty("colour", preferences.getColour());
-        values.setProperty("font", preferences.getFontName());
-
-
-        Path temporaryFile = Files.createTempFile(FILE.getParent(), ".cat-up-", ".tmp");
+    public CatPreferences load() throws IOException {
         try {
-            try (OutputStream output = Files.newOutputStream(temporaryFile)) {
-                values.store(output, "Cat Up preferences");
-            }
-            Files.move(temporaryFile, FILE, StandardCopyOption.REPLACE_EXISTING);
-        } finally {
-            Files.deleteIfExists(temporaryFile);
+            return catRepository.load();
+        } catch (RepositoryException e) {
+            System.out.println(e.getMessage());
+        }
+        return CatPreferences.DEFAULT;
+    }
+
+    public void save(CatPreferences preferences) throws IOException {
+        try {
+            catRepository.save(preferences);
+        } catch (RepositoryException e) {
+            System.out.println(e.getMessage());
         }
     }
 }

@@ -1,7 +1,9 @@
 package fi.jyu.prg2.starvera.cat_up.controller;
 
+import fi.jyu.prg2.starvera.cat_up.CatUp;
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferencesStore;
+import fi.jyu.prg2.starvera.cat_up.persistence.PropertiesPreferencesRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,6 +16,7 @@ import javafx.scene.control.ToggleGroup;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.nio.file.Paths;
 
 public class CustomizationController {
     @FXML
@@ -24,7 +27,7 @@ public class CustomizationController {
 
     @FXML
     private void initialize() throws IOException {
-        CatPreferences saved = CatPreferencesStore.load();
+        CatPreferences saved = CatUp.catPreferencesStore.load();
         selectSavedChoice(catColourGroup, saved.getColour());
         selectSavedChoice(speechFontGroup, saved.getFontName());
     }
@@ -50,7 +53,7 @@ public class CustomizationController {
         CatPreferences preferences = new CatPreferences(colour, fontName);
 
         try {
-            CatPreferencesStore.save(preferences);
+            CatUp.catPreferencesStore.save(preferences);
         } catch (IOException e) {
             Alert error = new Alert(Alert.AlertType.ERROR);
             error.initOwner(owner);
