@@ -13,13 +13,13 @@
     <Button alignment="TOP_RIGHT" onAction="#onReturnButtonClick" prefHeight="28.0" prefWidth="31.0" style="-fx-background-color: #74A5FF;" text="&lt;-" />
 
     <Label prefHeight="35.0" prefWidth="251.0" style="-fx-background-color: #B581D5;" text="OPTIONS" />
-   <VBox prefHeight="258.0" prefWidth="249.0" style="-fx-background-color: #B581D5;">
-      <children>
-         <CheckBox mnemonicParsing="false" text="OPTION 1" />
-         <CheckBox mnemonicParsing="false" text="OPTION 2" />
-         <CheckBox mnemonicParsing="false" text="OPTION 3" />
-      </children>
-   </VBox>
+    <VBox prefHeight="258.0" prefWidth="249.0" style="-fx-background-color: #B581D5;">
+        <children>
+            <CheckBox fx:id="notifyNewAppsCheckBox" mnemonicParsing="false" text="Should notify on new applications started" />
+            <CheckBox fx:id="notifySystemProcessesCheckBox" mnemonicParsing="false" text="Should notify system processes started" />
+            <CheckBox fx:id="notifyDownloadsCheckBox" mnemonicParsing="false" text="Should notify on Downloads folder update" />
+        </children>
+    </VBox>
    <Button mnemonicParsing="false" prefHeight="47.0" prefWidth="259.0" style="-fx-background-color: #B581D5;" text="Apply (You have read /accepted(link))" />
    <opaqueInsets>
       <Insets />
