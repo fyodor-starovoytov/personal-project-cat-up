@@ -1,11 +1,9 @@
-### User has 4 screens.
+# Cat Up interface
 
-## app-menu-view
-Logo/name
-First screen user stumbles upon. 3 Buttons to choose where to proceed.
+The main window opens to the menu with links to three screens.
 
-## cat-up-view
-The pop-up screen in the corner, where user will get the notifications. Clicking the notification will swoosh it away or open its location.
+- **Customize Cat** (`customization_view.fxml`) is for cat appearance and speech bubble settings.
+- **Tracking Options** (`tracking_options_view.fxml`) is for choosing which activities to track.
+- **Activity History** (`activity_view.fxml`) is for reviewing detected activity.
 
-## customization-view
-Customize the look of the notification screen and some other settings for the application, like the notification sound.
+The planned desktop cat popup will have its own window. It will show a speech bubble, then stay visible until clicked.

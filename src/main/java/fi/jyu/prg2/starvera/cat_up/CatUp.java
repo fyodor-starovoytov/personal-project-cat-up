@@ -32,7 +32,8 @@ public class CatUp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        catPreferencesStore = new CatPreferencesStore(new PropertiesPreferencesRepository(Paths.get(System.getProperty("user.home"), ".cat-up.properties")));
+        catPreferencesStore = new CatPreferencesStore(new PropertiesPreferencesRepository(
+                Paths.get(System.getProperty("user.home"), ".cat-up.properties")));
 
         FXMLLoader fxmlLoader = new FXMLLoader(CatUp.class.getResource("app_menu_view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
