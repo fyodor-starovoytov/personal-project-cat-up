@@ -13,6 +13,8 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Properties;
 
+//TODO add mock repo tests
+
 /** Reads and writes the one settings file in the user's home directory. */
 public final class CatPreferencesStore {
     private final CatRepository catRepository;
