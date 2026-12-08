@@ -1,18 +1,13 @@
 package fi.jyu.prg2.starvera.cat_up.listener;
 
-import fi.jyu.prg2.starvera.cat_up.controller.AppChooseController;
 import fi.jyu.prg2.starvera.cat_up.model.Notification;
 import javafx.application.Platform;
-import oshi.SystemInfo;
-import oshi.software.os.OSProcess;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Collections;
 import java.util.Set;
-import java.util.Stack;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;

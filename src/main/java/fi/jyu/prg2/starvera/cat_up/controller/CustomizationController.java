@@ -2,8 +2,6 @@ package fi.jyu.prg2.starvera.cat_up.controller;
 
 import fi.jyu.prg2.starvera.cat_up.CatUp;
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
-import fi.jyu.prg2.starvera.cat_up.model.CatPreferencesStore;
-import fi.jyu.prg2.starvera.cat_up.persistence.PropertiesPreferencesRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,7 +14,6 @@ import javafx.scene.control.ToggleGroup;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.nio.file.Paths;
 
 public class CustomizationController {
     @FXML

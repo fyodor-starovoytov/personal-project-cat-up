@@ -1,6 +1,5 @@
 package fi.jyu.prg2.starvera.cat_up;
 
-import com.sun.jna.platform.unix.Resource;
 import fi.jyu.prg2.starvera.cat_up.controller.AppChooseController;
 import fi.jyu.prg2.starvera.cat_up.controller.PopupController;
 import fi.jyu.prg2.starvera.cat_up.listener.DownloadFolderListener;
@@ -45,8 +44,10 @@ public class CatUp extends Application {
         stage.getProperties().put(PopupController.class, catPopup);
         stage.setOnCloseRequest(event -> catPopup.hide());
 
-        if (AppChooseController.shouldScanDownloadsFolder.get()) downloadFolderListener.startReadingDownloads(catPopup::showMessage);
-        if (AppChooseController.shouldScanProcesses.get()) runningAppListener.startReadingNewProcesses(catPopup::showMessage);
+        if (AppChooseController.shouldScanDownloadsFolder.get())
+            downloadFolderListener.startReadingDownloads(catPopup::showMessage);
+        if (AppChooseController.shouldScanProcesses.get())
+            runningAppListener.startReadingNewProcesses(catPopup::showMessage);
 
     }
 }

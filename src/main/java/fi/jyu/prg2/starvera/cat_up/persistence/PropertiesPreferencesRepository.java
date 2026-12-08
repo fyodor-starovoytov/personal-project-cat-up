@@ -1,13 +1,17 @@
 package fi.jyu.prg2.starvera.cat_up.persistence;
+
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Properties;
 
-public class PropertiesPreferencesRepository implements CatRepository{
+public class PropertiesPreferencesRepository implements CatRepository {
     private final Path saveFile;
 
     public PropertiesPreferencesRepository(Path saveFile) {

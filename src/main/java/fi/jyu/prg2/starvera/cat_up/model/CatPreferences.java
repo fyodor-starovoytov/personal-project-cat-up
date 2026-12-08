@@ -1,6 +1,8 @@
 package fi.jyu.prg2.starvera.cat_up.model;
 
-/** The saved appearance of the user's cat. */
+/**
+ * The saved appearance of the user's cat.
+ */
 public final class CatPreferences {
     public static final CatPreferences DEFAULT = new CatPreferences("brown", "Luminari");
 

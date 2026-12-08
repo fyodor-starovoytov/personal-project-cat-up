@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.VBox?>
-
-<VBox alignment="BOTTOM_RIGHT" spacing="6.0" prefWidth="220.0" prefHeight="160.0"
-      style="-fx-background-color: transparent;" pickOnBounds="false"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+<VBox xmlns:fx="http://javafx.com/fxml/1" alignment="BOTTOM_RIGHT" spacing="6.0" prefWidth="220.0"
+      prefHeight="160.0" style="-fx-background-color: transparent;"
+      pickOnBounds="false" xmlns="http://javafx.com/javafx/21"
       fx:controller="fi.jyu.prg2.starvera.personalprojectexpenseproject.controller.CatPopupController">
     <Label fx:id="speechBubble" wrapText="true" maxWidth="220.0"
            style="-fx-background-color: #fffaf0; -fx-background-radius: 14; -fx-border-color: #453021; -fx-border-radius: 14; -fx-padding: 9 13; -fx-text-fill: #332218;"/>
     <ImageView fx:id="catImage" smooth="false" onMouseClicked="#dismiss" accessibleText="Click to dismiss the cat">
-        <cursor><Cursor fx:constant="HAND"/></cursor>
+        <cursor>
+            <Cursor fx:constant="HAND"/>
+        </cursor>
     </ImageView>
 </VBox>

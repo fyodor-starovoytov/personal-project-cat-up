@@ -8,13 +8,12 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Notification {
-    private SimpleStringProperty notificationName;
-    private SimpleStringProperty notificationDescription;
-    public SimpleStringProperty notificationTime;
-    private String processName;
-
     public static final ObservableList<Notification> notifications = FXCollections.observableArrayList();
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
+    public SimpleStringProperty notificationTime;
+    private SimpleStringProperty notificationName;
+    private SimpleStringProperty notificationDescription;
+    private String processName;
 
     public Notification(String notificationName, String notificationDescription, String processName) {
 

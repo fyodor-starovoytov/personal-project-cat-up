@@ -1,7 +1,6 @@
 package fi.jyu.prg2.starvera.cat_up.controller;
 
 import fi.jyu.prg2.starvera.cat_up.CatUp;
-import fi.jyu.prg2.starvera.cat_up.listener.RunningAppListener;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.ActionEvent;
@@ -18,18 +17,15 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class AppChooseController implements Initializable {
-    @FXML
-    private CheckBox notifyNewAppsCheckBox;
-
-    @FXML
-    private CheckBox notifySystemProcessesCheckBox;
-
-    @FXML
-    private CheckBox notifyDownloadsCheckBox;
-
     public static final BooleanProperty shouldScanSystemProcesses = new SimpleBooleanProperty(false);
     public static final BooleanProperty shouldScanProcesses = new SimpleBooleanProperty(true);
     public static final BooleanProperty shouldScanDownloadsFolder = new SimpleBooleanProperty(true);
+    @FXML
+    private CheckBox notifyNewAppsCheckBox;
+    @FXML
+    private CheckBox notifySystemProcessesCheckBox;
+    @FXML
+    private CheckBox notifyDownloadsCheckBox;
 
     @FXML
     protected void onReturnButtonClick(ActionEvent event) throws IOException {
@@ -46,22 +42,22 @@ public class AppChooseController implements Initializable {
 
 
         notifyNewAppsCheckBox.selectedProperty().addListener(((observable, oldValue, newValue) -> {
-            if (!shouldScanProcesses.get()){
+            if (!shouldScanProcesses.get()) {
                 shouldScanSystemProcesses.set(false);
                 CatUp.runningAppListener.stopReadingNewProcesses();
             }
 
-            if (shouldScanProcesses.get()){
-                CatUp.runningAppListener.startReadingNewProcesses(CatUp.catPopup :: showMessage);
+            if (shouldScanProcesses.get()) {
+                CatUp.runningAppListener.startReadingNewProcesses(CatUp.catPopup::showMessage);
             }
         }));
 
         notifyDownloadsCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (!shouldScanDownloadsFolder.get()){
+            if (!shouldScanDownloadsFolder.get()) {
                 CatUp.downloadFolderListener.stopReadingDownloads();
             }
-            if (shouldScanDownloadsFolder.get()){
-                CatUp.downloadFolderListener.startReadingDownloads(CatUp.catPopup :: showMessage);
+            if (shouldScanDownloadsFolder.get()) {
+                CatUp.downloadFolderListener.startReadingDownloads(CatUp.catPopup::showMessage);
             }
         });
 

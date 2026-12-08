@@ -1,27 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.VBox?>
-
-<VBox nodeOrientation="LEFT_TO_RIGHT" prefHeight="439.0" prefWidth="279.0" spacing="10.0" style="-fx-background-color: #6A03AA;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="fi.jyu.prg2.starvera.cat_up.controller.AppChooseController">
+<VBox xmlns:fx="http://javafx.com/fxml/1" nodeOrientation="LEFT_TO_RIGHT" prefHeight="439.0" prefWidth="279.0"
+      spacing="10.0" style="-fx-background-color: #6A03AA;" xmlns="http://javafx.com/javafx/21"
+      fx:controller="fi.jyu.prg2.starvera.cat_up.controller.AppChooseController">
     <padding>
-        <Insets bottom="20.0" left="10.0" right="20.0" top="10.0" />
+        <Insets bottom="20.0" left="10.0" right="20.0" top="10.0"/>
     </padding>
-    <Button alignment="TOP_RIGHT" onAction="#onReturnButtonClick" prefHeight="28.0" prefWidth="31.0" style="-fx-background-color: #74A5FF;" text="&lt;-" />
+    <Button alignment="TOP_RIGHT" onAction="#onReturnButtonClick" prefHeight="28.0" prefWidth="31.0"
+            style="-fx-background-color: #74A5FF;" text="&lt;-"/>
 
-    <Label prefHeight="35.0" prefWidth="251.0" style="-fx-background-color: #B581D5;" text="OPTIONS" />
+    <Label prefHeight="35.0" prefWidth="251.0" style="-fx-background-color: #B581D5;" text="OPTIONS"/>
     <VBox prefHeight="258.0" prefWidth="249.0" style="-fx-background-color: #B581D5;">
         <children>
-            <CheckBox fx:id="notifyNewAppsCheckBox" mnemonicParsing="false" text="Should notify on new applications started" />
-            <CheckBox fx:id="notifySystemProcessesCheckBox" mnemonicParsing="false" text="Should notify system processes started" />
-            <CheckBox fx:id="notifyDownloadsCheckBox" mnemonicParsing="false" text="Should notify on Downloads folder update" />
+            <CheckBox fx:id="notifyNewAppsCheckBox" mnemonicParsing="false"
+                      text="Should notify on new applications started"/>
+            <CheckBox fx:id="notifySystemProcessesCheckBox" mnemonicParsing="false"
+                      text="Should notify system processes started"/>
+            <CheckBox fx:id="notifyDownloadsCheckBox" mnemonicParsing="false"
+                      text="Should notify on Downloads folder update"/>
         </children>
     </VBox>
-   <Button mnemonicParsing="false" prefHeight="47.0" prefWidth="259.0" style="-fx-background-color: #B581D5;" text="Apply (You have read /accepted(link))" />
-   <opaqueInsets>
-      <Insets />
-   </opaqueInsets>
+    <Button mnemonicParsing="false" prefHeight="47.0" prefWidth="259.0" style="-fx-background-color: #B581D5;"
+            text="Apply (You have read /accepted(link))"/>
+    <opaqueInsets>
+        <Insets/>
+    </opaqueInsets>
 </VBox>

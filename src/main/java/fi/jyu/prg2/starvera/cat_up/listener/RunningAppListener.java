@@ -7,17 +7,15 @@ import oshi.PlatformEnum;
 import oshi.SystemInfo;
 import oshi.software.os.OSProcess;
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.function.Consumer;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 public class RunningAppListener {
 
-    private ScheduledFuture<?> processesTask;
-    private final SystemInfo systemInfo = new SystemInfo();
     /**
      * Initializes timer for new process checks
      *
@@ -26,8 +24,37 @@ public class RunningAppListener {
             "/sbin/", "/usr/sbin/", "/lib/", "/usr/lib/", "/usr/libexec/",
             "\\Windows\\", "svchost"
     );
+    private final SystemInfo systemInfo = new SystemInfo();
+    private ScheduledFuture<?> processesTask;
     private Set<String> previousProcessNames = new HashSet<>();
     private Set<Integer> previousPIDs = new HashSet<>();
+
+    /**
+     * Checks whether process can be categorized as a system process
+     *
+     */
+    public static boolean isSystemProcess(OSProcess process, String processPath, String lowerName) {
+        if (process.getProcessID() == 2
+                || process.getParentProcessID() == 2
+                || lowerName.startsWith("kworker")) {
+            return true;
+        }
+
+        if (processPath == null || processPath.isEmpty()) {
+            return true;
+        }
+
+        if (SystemInfo.getCurrentPlatform() == PlatformEnum.LINUX) {
+            try {
+                if (Integer.parseInt(process.getUserID()) < 1000) {
+                    return true;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+        }
+
+        return SYSTEM_PATH_PROCESSES.stream().anyMatch(processPath::contains);
+    }
 
     /**
      * Locates new processes based on their PID and Name, comparing them to already existing ones in local {@link #previousPIDs} and {@link #previousProcessNames}
@@ -100,31 +127,5 @@ public class RunningAppListener {
             processesTask.cancel(false);
             processesTask = null;
         }
-    }
-
-    /**
-     * Checks whether process can be categorized as a system process
-     * */
-    public static boolean isSystemProcess(OSProcess process, String processPath, String lowerName) {
-        if (process.getProcessID() == 2
-                || process.getParentProcessID() == 2
-                || lowerName.startsWith("kworker")) {
-            return true;
-        }
-
-        if (processPath == null || processPath.isEmpty()) {
-            return true;
-        }
-
-        if (SystemInfo.getCurrentPlatform() == PlatformEnum.LINUX) {
-            try {
-                if (Integer.parseInt(process.getUserID()) < 1000) {
-                    return true;
-                }
-            } catch (NumberFormatException ignored) {
-            }
-        }
-
-        return SYSTEM_PATH_PROCESSES.stream().anyMatch(processPath::contains);
     }
 }

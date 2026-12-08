@@ -6,5 +6,6 @@ import java.io.IOException;
 
 public interface CatRepository {
     CatPreferences load() throws RepositoryException, IOException;
+
     void save(CatPreferences preferences) throws RepositoryException, IOException;
 }
