@@ -2,6 +2,12 @@ package fi.jyu.prg2.starvera.cat_up.controller;
 
 import fi.jyu.prg2.starvera.cat_up.CatUp;
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
+import fi.jyu.prg2.starvera.cat_up.model.Cat;
+import fi.jyu.prg2.starvera.cat_up.persistence.PropertiesCatRepository;
+
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -32,11 +38,21 @@ public class CustomizationController {
     @FXML
     private VBox vbox;
 
+    private final Path path = Paths.get(System.getProperty("user.home"), ".cat.properties");
+
+    private final PropertiesCatRepository repo = new PropertiesCatRepository(path);
+
+    private List<Cat> cats;
+
     @FXML
     private void initialize() throws IOException {
         CatPreferences saved = CatUp.catPreferencesStore.load();
         selectSavedChoice(catColourGroup, saved.getColour());
         selectSavedChoice(speechFontGroup, saved.getFontName());
+
+        cats = repo.load();
+        populateLoadMenu();
+
         saveButton.setOnAction(event ->{
             openCatCreateView();
         });
@@ -68,6 +84,23 @@ public class CustomizationController {
             stage.showAndWait();
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    private void populateLoadMenu() {
+        loadMenu.getItems().clear();
+
+        for (Cat cat : cats) {
+            MenuItem item = new MenuItem(cat.getName());
+
+            item.setOnAction(event -> {
+                CatPreferences preferences = cat.getCatPreferences();
+
+                selectSavedChoice(catColourGroup, preferences.getColour());
+                selectSavedChoice(speechFontGroup, preferences.getFontName());
+            });
+
+            loadMenu.getItems().add(item);
         }
     }
 
