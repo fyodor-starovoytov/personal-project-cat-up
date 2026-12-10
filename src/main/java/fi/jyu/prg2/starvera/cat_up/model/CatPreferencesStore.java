@@ -1,5 +1,6 @@
 package fi.jyu.prg2.starvera.cat_up.model;
 
+import fi.jyu.prg2.starvera.cat_up.persistence.CatPreferencesRepository;
 import fi.jyu.prg2.starvera.cat_up.persistence.CatRepository;
 import fi.jyu.prg2.starvera.cat_up.persistence.RepositoryException;
 
@@ -11,9 +12,9 @@ import java.io.IOException;
  * Reads and writes the one settings file in the user's home directory.
  */
 public final class CatPreferencesStore {
-    private final CatRepository catRepository;
+    private final CatPreferencesRepository catRepository;
 
-    public CatPreferencesStore(CatRepository catRepository) {
+    public CatPreferencesStore(CatPreferencesRepository catRepository) {
         this.catRepository = catRepository;
     }
 
