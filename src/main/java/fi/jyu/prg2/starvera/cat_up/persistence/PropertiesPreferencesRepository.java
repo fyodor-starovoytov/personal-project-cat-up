@@ -1,5 +1,6 @@
 package fi.jyu.prg2.starvera.cat_up.persistence;
 
+import fi.jyu.prg2.starvera.cat_up.model.Cat;
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
 
 import java.io.IOException;
@@ -11,7 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Properties;
 
-public class PropertiesPreferencesRepository implements CatRepository {
+public class PropertiesPreferencesRepository implements CatPreferencesRepository {
     private final Path saveFile;
 
     public PropertiesPreferencesRepository(Path saveFile) {
@@ -34,10 +35,10 @@ public class PropertiesPreferencesRepository implements CatRepository {
     }
 
     @Override
-    public void save(CatPreferences preferences) throws IOException {
+    public void save(CatPreferences catPreferences) throws IOException {
         Properties values = new Properties();
-        values.setProperty("colour", preferences.getColour());
-        values.setProperty("font", preferences.getFontName());
+        values.setProperty("font", catPreferences.getFontName());
+        values.setProperty("colour", catPreferences.getColour());
 
         Path temporaryFile = Files.createTempFile(saveFile.getParent(), ".cat-up-", ".tmp");
         try {
