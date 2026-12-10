@@ -30,7 +30,10 @@ public class PropertiesCatRepository implements CatRepository{
         try (InputStream input = Files.newInputStream(saveFile)) {
             values.load(input);
         } catch (NoSuchFileException e) {
-            return Collections.nCopies(DEFAULT_SIZE, Cat.DEFAULT);
+            List<Cat> cats = new ArrayList<>();
+            for(int i = 0; i < DEFAULT_SIZE; i++)
+                cats.add(new Cat("Luca", CatPreferences.DEFAULT));
+            return cats;
         }
 
         int size = Integer.parseInt(values.getProperty("size", String.valueOf(DEFAULT_SIZE)));

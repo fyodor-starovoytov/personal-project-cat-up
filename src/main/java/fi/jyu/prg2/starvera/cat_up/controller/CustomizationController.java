@@ -56,6 +56,9 @@ public class CustomizationController {
             FXMLLoader loader = new FXMLLoader(Application.class.getResource("/fi/jyu/prg2/starvera/cat_up/catcreate.fxml"));
             Scene scene = new Scene(loader.load());
             CatCreateController controller = loader.getController();
+            controller.setCatPreferences(new CatPreferences(
+                    (String) catColourGroup.getSelectedToggle().getUserData(),
+                    (String) speechFontGroup.getSelectedToggle().getUserData()));
             Stage stage = new Stage();
             stage.setTitle("Save preset");
             stage.setScene(scene);
