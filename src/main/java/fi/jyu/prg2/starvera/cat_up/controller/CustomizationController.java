@@ -2,15 +2,16 @@ package fi.jyu.prg2.starvera.cat_up.controller;
 
 import fi.jyu.prg2.starvera.cat_up.CatUp;
 import fi.jyu.prg2.starvera.cat_up.model.CatPreferences;
+import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Toggle;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -23,10 +24,22 @@ public class CustomizationController {
     private ToggleGroup speechFontGroup;
 
     @FXML
+    private MenuButton loadMenu;
+
+    @FXML
+    private Button saveButton;
+
+    @FXML
+    private VBox vbox;
+
+    @FXML
     private void initialize() throws IOException {
         CatPreferences saved = CatUp.catPreferencesStore.load();
         selectSavedChoice(catColourGroup, saved.getColour());
         selectSavedChoice(speechFontGroup, saved.getFontName());
+        saveButton.setOnAction(event ->{
+            openCatCreateView();
+        });
     }
 
     private void selectSavedChoice(ToggleGroup group, String savedValue) {
@@ -35,6 +48,23 @@ public class CustomizationController {
                 group.selectToggle(choice);
                 return;
             }
+        }
+    }
+
+    private void openCatCreateView(){
+        try {
+            FXMLLoader loader = new FXMLLoader(Application.class.getResource("/fi/jyu/prg2/starvera/cat_up/catcreate.fxml"));
+            Scene scene = new Scene(loader.load());
+            CatCreateController controller = loader.getController();
+            Stage stage = new Stage();
+            stage.setTitle("Save preset");
+            stage.setScene(scene);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setMinHeight(400);
+            stage.setMinWidth(500);
+            stage.showAndWait();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 

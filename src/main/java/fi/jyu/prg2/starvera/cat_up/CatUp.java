@@ -35,7 +35,7 @@ public class CatUp extends Application {
                 Paths.get(System.getProperty("user.home"), ".cat-up.properties")));
 
         FXMLLoader fxmlLoader = new FXMLLoader(CatUp.class.getResource("app_menu_view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        Scene scene = new Scene(fxmlLoader.load(), 500, 240);
         stage.setTitle("Cat-Up");
         stage.setScene(scene);
         stage.show();
