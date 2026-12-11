@@ -67,7 +67,7 @@ public class CatCreateController implements Initializable{
     }
 
     private void savePreset() {
-        if(nameField.getText().isEmpty())
+        if(nameField.getText().isEmpty() || nameField.getText().isBlank())
             return;
         for (Toggle choice : presetGroup.getToggles()) {
             if (choice.isSelected()) {
