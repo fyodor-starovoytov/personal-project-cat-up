@@ -7,7 +7,6 @@ import fi.jyu.prg2.starvera.cat_up.persistence.RepositoryException;
 import java.io.IOException;
 
 //TODO add mock repo tests
-
 /**
  * Reads and writes the one settings file in the user's home directory.
  */
