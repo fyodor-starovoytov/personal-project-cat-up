@@ -22,10 +22,11 @@ class PropertiesCatRepositoryTest {
 
         List<Cat> cats = repository.load();
 
-        assertEquals(3, cats.size());
-        assertEquals("", cats.get(0).getName());
-        assertEquals("", cats.get(1).getName());
-        assertEquals("", cats.get(2).getName());
+        assertEquals(4, cats.size());
+        assertEquals("Luca", cats.get(0).getName());
+        assertEquals("Luca", cats.get(1).getName());
+        assertEquals("Luca", cats.get(2).getName());
+        assertEquals("Luca", cats.get(3).getName());
     }
 
     @Test
@@ -37,10 +38,10 @@ class PropertiesCatRepositoryTest {
         repository.save(cats);
         List<Cat> loaded = repository.load();
 
-        assertEquals(3, loaded.size());
-        assertEquals("", loaded.get(0).getName());
+        assertEquals(4, loaded.size());
+        assertEquals("Luca", loaded.get(0).getName());
         assertEquals("Mittens", loaded.get(1).getName());
         assertEquals("black", loaded.get(1).getCatPreferences().getColour());
-        assertEquals("", loaded.get(2).getName());
+        assertEquals("Luca", loaded.get(2).getName());
     }
 }
