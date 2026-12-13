@@ -1,6 +1,6 @@
 # Cat Up
 
-Cat Up is a JavaFX desktop app that shows an animated pixel cat when a new app process starts or a new file appears in your Downloads folder. The cat announces what happened in a speech bubble and stays on screen until you click it.
+Cat Up is a JavaFX desktop app that shows an animated pixel cat when new app process starts or a new file appears in your Downloads folder. The cat announces what happened in a speech bubble and stays on screen until you click it.
 
 ## Run it locally
 
@@ -24,7 +24,7 @@ Presets are saved in `.cat.properties` in your home directory. Open **Load Prese
 
 ## Choose what to monitor
 
-Use the checkboxes in **Choose** to turn app-start and Downloads notifications on or off. You can also include system processes when app-start monitoring is enabled. Changes take effect when you click the checkboxes.
+Use the checkboxes in **Choose** to turn app start and Downloads notifications on or off. You can also include system processes when app-start monitoring is enabled. Changes take effect when you click the checkboxes.
 
 ![Tracking options for apps, system processes, and Downloads](docs/screenshots/tracking-options.png)
 
